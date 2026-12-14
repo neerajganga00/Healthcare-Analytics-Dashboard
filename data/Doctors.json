@@ -1,0 +1,212 @@
+[
+  {
+    "Doctor_ID": "D01",
+    "Doctor_Name": "Dr Samir Patel",
+    "Specialty": "Cardiology",
+    "Experience_Years": 9,
+    "Consultation_Fee_INR": 900
+  },
+  {
+    "Doctor_ID": "D02",
+    "Doctor_Name": "Dr Neha Kumar",
+    "Specialty": "Dermatology",
+    "Experience_Years": 19,
+    "Consultation_Fee_INR": 1000
+  },
+  {
+    "Doctor_ID": "D03",
+    "Doctor_Name": "Dr Vikram Sharma",
+    "Specialty": "Orthopaedics",
+    "Experience_Years": 10,
+    "Consultation_Fee_INR": 1500
+  },
+  {
+    "Doctor_ID": "D04",
+    "Doctor_Name": "Dr Samir Shah",
+    "Specialty": "Ophthalmology",
+    "Experience_Years": 13,
+    "Consultation_Fee_INR": 700
+  },
+  {
+    "Doctor_ID": "D05",
+    "Doctor_Name": "Dr Kiran Joshi",
+    "Specialty": "General Medicine",
+    "Experience_Years": 10,
+    "Consultation_Fee_INR": 800
+  },
+  {
+    "Doctor_ID": "D06",
+    "Doctor_Name": "Dr Rohan Gill",
+    "Specialty": "ENT",
+    "Experience_Years": 10,
+    "Consultation_Fee_INR": 700
+  },
+  {
+    "Doctor_ID": "D07",
+    "Doctor_Name": "Dr Zara Gupta",
+    "Specialty": "Cardiology",
+    "Experience_Years": 12,
+    "Consultation_Fee_INR": 1100
+  },
+  {
+    "Doctor_ID": "D08",
+    "Doctor_Name": "Dr Nisha Kumar",
+    "Specialty": "Dermatology",
+    "Experience_Years": 7,
+    "Consultation_Fee_INR": 700
+  },
+  {
+    "Doctor_ID": "D09",
+    "Doctor_Name": "Dr Kabir Patel",
+    "Specialty": "Orthopaedics",
+    "Experience_Years": 24,
+    "Consultation_Fee_INR": 600
+  },
+  {
+    "Doctor_ID": "D10",
+    "Doctor_Name": "Dr Aditi Sharma",
+    "Specialty": "Ophthalmology",
+    "Experience_Years": 22,
+    "Consultation_Fee_INR": 500
+  },
+  {
+    "Doctor_ID": "D11",
+    "Doctor_Name": "Dr Meera Gill",
+    "Specialty": "General Medicine",
+    "Experience_Years": 4,
+    "Consultation_Fee_INR": 1000
+  },
+  {
+    "Doctor_ID": "D12",
+    "Doctor_Name": "Dr Samir Gupta",
+    "Specialty": "ENT",
+    "Experience_Years": 17,
+    "Consultation_Fee_INR": 500
+  },
+  {
+    "Doctor_ID": "D13",
+    "Doctor_Name": "Dr Leela Das",
+    "Specialty": "Cardiology",
+    "Experience_Years": 18,
+    "Consultation_Fee_INR": 1200
+  },
+  {
+    "Doctor_ID": "D14",
+    "Doctor_Name": "Dr Kiran Nair",
+    "Specialty": "Dermatology",
+    "Experience_Years": 22,
+    "Consultation_Fee_INR": 1300
+  },
+  {
+    "Doctor_ID": "D15",
+    "Doctor_Name": "Dr Vikram Kumar",
+    "Specialty": "Orthopaedics",
+    "Experience_Years": 4,
+    "Consultation_Fee_INR": 900
+  },
+  {
+    "Doctor_ID": "D16",
+    "Doctor_Name": "Dr Asha Kapoor",
+    "Specialty": "Ophthalmology",
+    "Experience_Years": 10,
+    "Consultation_Fee_INR": 1400
+  },
+  {
+    "Doctor_ID": "D17",
+    "Doctor_Name": "Dr Zara Kapoor",
+    "Specialty": "General Medicine",
+    "Experience_Years": 14,
+    "Consultation_Fee_INR": 600
+  },
+  {
+    "Doctor_ID": "D18",
+    "Doctor_Name": "Dr Kiran Singh",
+    "Specialty": "ENT",
+    "Experience_Years": 15,
+    "Consultation_Fee_INR": 1300
+  },
+  {
+    "Doctor_ID": "D19",
+    "Doctor_Name": "Dr Raj Gupta",
+    "Specialty": "Cardiology",
+    "Experience_Years": 11,
+    "Consultation_Fee_INR": 700
+  },
+  {
+    "Doctor_ID": "D20",
+    "Doctor_Name": "Dr Leela Joshi",
+    "Specialty": "Dermatology",
+    "Experience_Years": 3,
+    "Consultation_Fee_INR": 1300
+  },
+  {
+    "Doctor_ID": "D21",
+    "Doctor_Name": "Dr Priya Gill",
+    "Specialty": "Orthopaedics",
+    "Experience_Years": 12,
+    "Consultation_Fee_INR": 1300
+  },
+  {
+    "Doctor_ID": "D22",
+    "Doctor_Name": "Dr Raj Rao",
+    "Specialty": "Ophthalmology",
+    "Experience_Years": 9,
+    "Consultation_Fee_INR": 800
+  },
+  {
+    "Doctor_ID": "D23",
+    "Doctor_Name": "Dr Leela Sen",
+    "Specialty": "General Medicine",
+    "Experience_Years": 6,
+    "Consultation_Fee_INR": 900
+  },
+  {
+    "Doctor_ID": "D24",
+    "Doctor_Name": "Dr Arjun Sen",
+    "Specialty": "ENT",
+    "Experience_Years": 15,
+    "Consultation_Fee_INR": 1300
+  },
+  {
+    "Doctor_ID": "D25",
+    "Doctor_Name": "Dr Vikram Patel",
+    "Specialty": "Cardiology",
+    "Experience_Years": 18,
+    "Consultation_Fee_INR": 1200
+  },
+  {
+    "Doctor_ID": "D26",
+    "Doctor_Name": "Dr Vikram Mehta",
+    "Specialty": "Dermatology",
+    "Experience_Years": 9,
+    "Consultation_Fee_INR": 1300
+  },
+  {
+    "Doctor_ID": "D27",
+    "Doctor_Name": "Dr Sahil Kapoor",
+    "Specialty": "Orthopaedics",
+    "Experience_Years": 16,
+    "Consultation_Fee_INR": 1500
+  },
+  {
+    "Doctor_ID": "D28",
+    "Doctor_Name": "Dr Nisha Bose",
+    "Specialty": "Ophthalmology",
+    "Experience_Years": 7,
+    "Consultation_Fee_INR": 1100
+  },
+  {
+    "Doctor_ID": "D29",
+    "Doctor_Name": "Dr Sahil Jain",
+    "Specialty": "General Medicine",
+    "Experience_Years": 7,
+    "Consultation_Fee_INR": 1500
+  },
+  {
+    "Doctor_ID": "D30",
+    "Doctor_Name": "Dr Arjun Rao",
+    "Specialty": "ENT",
+    "Experience_Years": 3,
+    "Consultation_Fee_INR": 1400
+  }
+]

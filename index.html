@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedPulse — Healthcare Analytics Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D9488' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Subtle Dynamic Medical-Tech Background -->
+  <div class="bg-stage" id="bgStage" aria-hidden="true">
+    <div class="bg-gradient-mesh"></div>
+    <div class="bg-cursor-glow"></div>
+    <svg class="bg-medical-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="medCrossGrid" width="120" height="120" patternUnits="userSpaceOnUse">
+          <path d="M58 52h4v6h6v4h-6v6h-4v-6h-6v-4h6z" class="svg-cross" />
+          <circle cx="10" cy="10" r="1.2" class="svg-dot" />
+        </pattern>
+      </defs>
+      <rect width="1440" height="900" fill="url(#medCrossGrid)" />
+      <!-- Faint Animated ECG Heartbeat Lines -->
+      <path class="ecg-line ecg-line-1" d="M0 230 H280 L300 230 L312 195 L326 268 L342 162 L358 248 L372 230 H760 L780 230 L792 200 L806 262 L822 170 L836 244 L848 230 H1440" />
+      <path class="ecg-line ecg-line-2" d="M0 690 H420 L438 690 L449 662 L462 722 L476 634 L490 705 L502 690 H1020 L1038 690 L1048 666 L1060 718 L1074 638 L1088 702 L1100 690 H1440" />
+      <!-- Faint Molecular Hexagonal Structures -->
+      <g class="mol-cluster mol-cluster-1" transform="translate(1190, 120)">
+        <polygon points="45,0 90,26 90,78 45,104 0,78 0,26" />
+        <polygon points="90,78 135,104 135,156 90,182 45,156 45,104" />
+        <line x1="90" y1="26" x2="132" y2="6" />
+        <circle cx="45" cy="0" r="3.5" />
+        <circle cx="90" cy="78" r="3.5" />
+        <circle cx="135" cy="104" r="3.5" />
+      </g>
+      <g class="mol-cluster mol-cluster-2" transform="translate(70, 560)">
+        <polygon points="36,0 72,21 72,63 36,84 0,63 0,21" />
+        <line x1="72" y1="63" x2="112" y2="82" />
+        <circle cx="36" cy="0" r="3" />
+        <circle cx="72" cy="63" r="3" />
+        <circle cx="112" cy="82" r="3" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Smooth Initial Loading Curtain -->
+  <div class="app-loader" id="appLoader" aria-live="polite">
+    <div class="loader-card">
+      <div class="loader-pulse">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+      </div>
+      <div class="loader-title">MedPulse Analytics</div>
+      <div class="loader-sub">Linking clinical, patient &amp; billing records…</div>
+    </div>
+  </div>
+
+  <!-- Permanent Top Navigation Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">MedPulse Analytics</span>
+          <span class="brand-subtitle">Clinical &amp; Financial Intelligence</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs" aria-label="Dashboard Views">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <button type="button" class="nav-tab is-active" data-tab="doctors" aria-current="page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+            <circle cx="20" cy="10" r="2" />
+          </svg>
+          <span>Doctor Performance</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="patients">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />
+          </svg>
+          <span>Patient Analysis</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="financial">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h12" />
+            <path d="M6 8h12" />
+            <path d="m6 13 8.5 8" />
+            <path d="M6 13h3" />
+            <path d="M9 13c6.667 0 6.667-10 0-10" />
+          </svg>
+          <span>Financial Analysis</span>
+        </button>
+      </nav>
+
+      <div class="topbar-utilities">
+        <div class="data-badge" id="dataIntegrityBadge" title="Relational integrity check">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="dataIntegrityText">Loading datasets…</span>
+        </div>
+
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Switch to dark mode" title="Toggle Light / Dark theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shared Interactive Filter Bar -->
+  <section class="filter-bar" aria-label="Global Filters">
+    <div class="filter-bar-inner">
+      <div class="filter-controls">
+        <div class="filter-group filter-group-dates">
+          <label for="filterStartDate">Date Range</label>
+          <div class="date-inputs">
+            <input type="date" id="filterStartDate" aria-label="Start Date" />
+            <span class="date-sep" aria-hidden="true">to</span>
+            <input type="date" id="filterEndDate" aria-label="End Date" />
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterSpecialty">Specialty</label>
+          <select id="filterSpecialty">
+            <option value="all">All Specialties</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterDoctor">Doctor</label>
+          <select id="filterDoctor">
+            <option value="all">All Doctors</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterCity">City</label>
+          <select id="filterCity">
+            <option value="all">All Cities</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <span class="record-counter" id="recordCounter">0 visits</span>
+        <button type="button" class="btn-reset" id="resetFiltersBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Reset Filters</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main-container" id="appMain">
+    <!-- Loading / Error Banner -->
+    <div class="banner banner-error hidden" id="loadErrorBanner" role="alert">
+      <div class="banner-content">
+        <strong id="loadErrorTitle">Unable to auto-load JSON files</strong>
+        <p id="loadErrorMessage">
+          If you opened <code>index.html</code> directly via <code>file://</code>, your browser blocks local <code>fetch()</code> requests.
+          Run a local server (e.g. <code>python3 -m http.server</code>) or select the three JSON files below to load them directly.
+        </p>
+      </div>
+      <div class="banner-actions">
+        <label class="btn-upload" for="manualFileInput">Select Doctors, Patients &amp; Record JSON files</label>
+        <input type="file" id="manualFileInput" accept=".json,.html,application/json" multiple class="sr-only" />
+      </div>
+    </div>
+
+    <!-- VIEW 1: DOCTOR PERFORMANCE -->
+    <section class="dashboard-view is-active" id="view-doctors" data-view-theme="doctors" aria-labelledby="tab-doctors-heading">
+      <div class="view-header">
+        <div class="view-title-group">
+          <span class="view-pill">Clinical Operations</span>
+          <h1 id="tab-doctors-heading">Doctor Performance</h1>
+          <p class="view-subtitle">Physician consultation load, specialty distribution, throughput, and wait-time efficiency.</p>
+        </div>
+        <div class="view-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Hover chart backgrounds or tap <strong>i</strong> for Key Insights</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Doctors</span>
+            <span class="kpi-icon kpi-icon-navy" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-doc-total">—</div>
+          <div class="kpi-sub" id="kpi-doc-total-sub">Active practitioners</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Consultations</span>
+            <span class="kpi-icon kpi-icon-teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M12 14v4"/><path d="M10 16h4"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-doc-consultations">—</div>
+          <div class="kpi-sub" id="kpi-doc-consultations-sub">Across selected filters</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Avg Consultation Duration</span>
+            <span class="kpi-icon kpi-icon-cyan" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-doc-duration">—</div>
+          <div class="kpi-sub" id="kpi-doc-duration-sub">Minutes per visit</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Avg Waiting Time</span>
+            <span class="kpi-icon kpi-icon-teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-doc-wait">—</div>
+          <div class="kpi-sub" id="kpi-doc-wait-sub">Patient wait before visit</div>
+        </article>
+      </div>
+
+      <div class="charts-grid charts-row-top">
+        <article class="card chart-card span-4" data-chart-id="chartDocTop10">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Top 10 Doctors by Consultations</h2>
+              <span class="card-tag">Horizontal Bar</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartDocTop10"></div>
+          <div class="chart-wrap">
+            <canvas id="chartDocTop10"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartDocTop10">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No consultations match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card span-4" data-chart-id="chartDocSpecialty">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Consultations by Specialty</h2>
+              <span class="card-tag">Share</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartDocSpecialty"></div>
+          <div class="chart-wrap">
+            <canvas id="chartDocSpecialty"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartDocSpecialty">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No consultations match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card span-4" data-chart-id="chartDocMonthly">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Monthly Consultation Trend</h2>
+              <span class="card-tag">Trend</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartDocMonthly"></div>
+          <div class="chart-wrap">
+            <canvas id="chartDocMonthly"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartDocMonthly">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No consultations match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="charts-grid charts-row-bottom">
+        <article class="card chart-card span-6" data-chart-id="chartDocWait">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Average Waiting Time by Doctor</h2>
+              <span class="card-tag">Minutes (Sorted)</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartDocWait"></div>
+          <div class="chart-wrap chart-wrap-tall">
+            <canvas id="chartDocWait"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartDocWait">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No consultations match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card table-card span-6">
+          <div class="card-header card-header-table">
+            <div class="card-title-wrap">
+              <h2>Doctor Performance Summary</h2>
+              <span class="card-tag">Interactive</span>
+            </div>
+            <div class="table-tools">
+              <input type="search" id="doctorTableSearch" class="table-search" placeholder="Search doctor or specialty…" aria-label="Search doctor performance table" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="doctorSummaryTable">
+              <thead>
+                <tr>
+                  <th data-sort="Doctor_Name" class="sortable">Doctor <span class="sort-ind"></span></th>
+                  <th data-sort="Specialty" class="sortable">Specialty <span class="sort-ind"></span></th>
+                  <th data-sort="Experience_Years" class="sortable num">Exp <span class="sort-ind"></span></th>
+                  <th data-sort="consultations" class="sortable num is-sorted-desc">Visits <span class="sort-ind"></span></th>
+                  <th data-sort="avgConsult" class="sortable num">Avg Dur <span class="sort-ind"></span></th>
+                  <th data-sort="avgWait" class="sortable num">Avg Wait <span class="sort-ind"></span></th>
+                  <th data-sort="totalBilled" class="sortable num">Billed (₹) <span class="sort-ind"></span></th>
+                </tr>
+              </thead>
+              <tbody id="doctorSummaryBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PATIENT ANALYSIS -->
+    <section class="dashboard-view" id="view-patients" data-view-theme="patients" aria-labelledby="tab-patients-heading" hidden>
+      <div class="view-header">
+        <div class="view-title-group">
+          <span class="view-pill">Population Health</span>
+          <h1 id="tab-patients-heading">Patient Analysis</h1>
+          <p class="view-subtitle">Deduplicated patient demographics, geographic reach, coverage mix, and visit drivers.</p>
+        </div>
+        <div class="view-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Hover chart backgrounds or tap <strong>i</strong> for Key Insights</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Unique Patients</span>
+            <span class="kpi-icon kpi-icon-cyan" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-pat-unique">—</div>
+          <div class="kpi-sub" id="kpi-pat-unique-sub">Deduplicated patients</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Visits</span>
+            <span class="kpi-icon kpi-icon-teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-pat-visits">—</div>
+          <div class="kpi-sub" id="kpi-pat-visits-sub">Visits per patient avg</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Repeat Patient Rate</span>
+            <span class="kpi-icon kpi-icon-navy" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-pat-repeat">—</div>
+          <div class="kpi-sub" id="kpi-pat-repeat-sub">2+ visits in selection</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Average Patient Age</span>
+            <span class="kpi-icon kpi-icon-cyan" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M10 10h4"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-pat-age">—</div>
+          <div class="kpi-sub" id="kpi-pat-age-sub">Unique patient mean age</div>
+        </article>
+      </div>
+
+      <div class="charts-grid charts-row-top">
+        <article class="card chart-card span-4" data-chart-id="chartPatAge">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Patient Age Group Distribution</h2>
+              <span class="card-tag">Unique Patients</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartPatAge"></div>
+          <div class="chart-wrap">
+            <canvas id="chartPatAge"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartPatAge">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No patients match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card span-4" data-chart-id="chartPatCity">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Patients by City</h2>
+              <span class="card-tag">Unique Patients</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartPatCity"></div>
+          <div class="chart-wrap">
+            <canvas id="chartPatCity"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartPatCity">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No patients match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card span-4" data-chart-id="chartPatCoverage">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Insurance Coverage Distribution</h2>
+              <span class="card-tag">Unique Patients</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartPatCoverage"></div>
+          <div class="chart-wrap">
+            <canvas id="chartPatCoverage"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartPatCoverage">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No patients match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="charts-grid charts-row-bottom">
+        <article class="card chart-card span-6" data-chart-id="chartPatMonthly">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Monthly Patient Visits</h2>
+              <span class="card-tag">Visit Volume</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartPatMonthly"></div>
+          <div class="chart-wrap chart-wrap-tall">
+            <canvas id="chartPatMonthly"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartPatMonthly">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No visits match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card span-6" data-chart-id="chartPatReasons">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Most Common Visit Reasons</h2>
+              <span class="card-tag">By Visit Count</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartPatReasons"></div>
+          <div class="chart-wrap chart-wrap-tall">
+            <canvas id="chartPatReasons"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartPatReasons">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No visits match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FINANCIAL ANALYSIS -->
+    <section class="dashboard-view" id="view-financial" data-view-theme="financial" aria-labelledby="tab-financial-heading" hidden>
+      <div class="view-header">
+        <div class="view-title-group">
+          <span class="view-pill">Revenue Cycle</span>
+          <h1 id="tab-financial-heading">Financial Analysis</h1>
+          <p class="view-subtitle">Billing throughput, collection performance, pending receivables, and fee composition in INR (₹).</p>
+        </div>
+        <div class="view-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Hover chart backgrounds or tap <strong>i</strong> for Key Insights</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Amount Billed</span>
+            <span class="kpi-icon kpi-icon-navy" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-fin-billed">—</div>
+          <div class="kpi-sub" id="kpi-fin-billed-sub">Consult + test fees</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Amount Collected</span>
+            <span class="kpi-icon kpi-icon-teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-fin-collected">—</div>
+          <div class="kpi-sub" id="kpi-fin-collected-sub">Collection rate</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Outstanding Payments</span>
+            <span class="kpi-icon kpi-icon-amber" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-fin-pending">—</div>
+          <div class="kpi-sub" id="kpi-fin-pending-sub">Pending invoices</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Average Bill per Visit</span>
+            <span class="kpi-icon kpi-icon-cyan" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpi-fin-avg">—</div>
+          <div class="kpi-sub" id="kpi-fin-avg-sub">Mean invoice value</div>
+        </article>
+      </div>
+
+      <div class="charts-grid charts-row-top">
+        <article class="card chart-card span-4" data-chart-id="chartFinMonthly">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Monthly Billing Trend</h2>
+              <span class="card-tag">Billed vs Collected</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartFinMonthly"></div>
+          <div class="chart-wrap">
+            <canvas id="chartFinMonthly"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartFinMonthly">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No billing records match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card span-4" data-chart-id="chartFinSpecialty">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Amount Billed by Specialty</h2>
+              <span class="card-tag">INR (₹)</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartFinSpecialty"></div>
+          <div class="chart-wrap">
+            <canvas id="chartFinSpecialty"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartFinSpecialty">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No billing records match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card span-4" data-chart-id="chartFinStatus">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Paid vs Pending Amount</h2>
+              <span class="card-tag">Payment Status</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartFinStatus"></div>
+          <div class="chart-wrap">
+            <canvas id="chartFinStatus"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartFinStatus">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No billing records match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="charts-grid charts-row-bottom">
+        <article class="card chart-card span-6" data-chart-id="chartFinFeeSplit">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Consultation Fees vs Test Fees</h2>
+              <span class="card-tag">Monthly Stacked</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartFinFeeSplit"></div>
+          <div class="chart-wrap chart-wrap-tall">
+            <canvas id="chartFinFeeSplit"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartFinFeeSplit">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No billing records match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card span-6" data-chart-id="chartFinTopDoctors">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>Top 10 Doctors by Amount Billed</h2>
+              <span class="card-tag">INR (₹)</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-card-action btn-insight-toggle" aria-label="Toggle key insights" aria-expanded="false" title="Key Insights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </button>
+              <button type="button" class="btn-card-action btn-expand-chart" aria-label="Expand chart fullscreen" title="Expand Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insights-popover" role="region" aria-label="Key Insights" data-insights-for="chartFinTopDoctors"></div>
+          <div class="chart-wrap chart-wrap-tall">
+            <canvas id="chartFinTopDoctors"></canvas>
+            <div class="empty-overlay hidden" data-empty-for="chartFinTopDoctors">
+              <div class="empty-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <p>No billing records match current filters</p>
+                <button type="button" class="btn-empty-reset">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Chart Modal -->
+  <div class="chart-modal hidden" id="chartFullscreenModal" role="dialog" aria-modal="true" aria-labelledby="modalChartTitle">
+    <div class="chart-modal-backdrop" id="modalBackdrop"></div>
+    <div class="chart-modal-dialog">
+      <div class="chart-modal-header">
+        <div>
+          <span class="card-tag" id="modalChartTag">Expanded View</span>
+          <h2 id="modalChartTitle">Chart Title</h2>
+        </div>
+        <button type="button" class="btn-modal-close" id="modalCloseBtn" aria-label="Close fullscreen view">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="chart-modal-body">
+        <div class="modal-canvas-wrap">
+          <canvas id="modalChartCanvas"></canvas>
+        </div>
+        <aside class="modal-insights-panel" id="modalInsightsPanel"></aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
